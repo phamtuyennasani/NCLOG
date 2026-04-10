@@ -1,0 +1,37 @@
+<?php
+
+/******************************************************************************
+ * NINA VIỆT NAM
+ * Email: nina@nina.vn
+ * Website: nina.vn
+ * Version: 1.1.1 
+ * Date 18-09-2024
+ * Đây là tài sản của CÔNG TY TNHH TM DV NINA. Vui lòng không sử dụng khi chưa được phép.
+ */
+
+namespace NINACORE\Core\Routing;
+
+use Pecee\SimpleRouter\ClassLoader\ClassLoader;
+use ReflectionMethod;
+class ClassLoaderCustom extends ClassLoader
+{
+    /**
+     * @throws \ReflectionException
+     */
+    public function loadClassMethod($class, string $method, array $parameters): string
+    {
+        if (isset($parameters['language'])) unset($parameters['language']);
+        $reflection = new ReflectionMethod($class, $method);
+        $controller_parameter = [];
+        foreach ($reflection->getParameters() as $param) {
+            $type = $param->getType();
+            if ($type && !$type->isBuiltin() && $type->getName() === \Illuminate\Http\Request::class) {
+                $parameters[$param->name] = \Illuminate\Http\Request::capture();
+            } 
+            $controller_parameter[$param->name] = $parameters[$param->name] ?? null;
+        }
+        $value = (string)call_user_func_array([$class, $method], array_values($controller_parameter));
+        \NINACORE\Facade\EventHandler::dispatch(EventHandler::EVENT_FINISH, [$class, $method, $controller_parameter]);
+        return $value;
+    }
+}

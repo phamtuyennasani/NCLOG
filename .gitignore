@@ -1,0 +1,24 @@
+# Laravel
+/new_vau/vendor/
+/new_vau/node_modules/
+/new_vau/public/hot
+/new_vau/public/storage
+/new_vau/storage/*.key
+/new_vau/storage/app/
+/new_vau/storage/framework/
+/new_vau/storage/logs/
+/new_vau/.phpunit.result.cache
+/new_vau/Homestead.json
+/new_vau/Homestead.yaml
+/new_vau/auth.json
+/new_vau/npm-debug.log
+/new_vau/yarn-error.log
+
+
+# Build
+/new_vau/public/build/
+/new_vau/public/css/app.css
+/new_vau/public/js/app.js
+/new_vau/mix-manifest.json
+
+/old_vau/vendor/

@@ -1,0 +1,13 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class PackageInvoice extends Model
+{
+    protected $table = 'package_invoices';
+    protected $guarded = [];
+
+    public function order() { return $this->belongsTo(Order::class, 'id_order'); }
+}

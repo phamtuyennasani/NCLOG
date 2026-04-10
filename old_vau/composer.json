@@ -1,0 +1,64 @@
+{
+    "name": "nina/php",
+    "type": "project",
+    "description": "A framework built by Nina.",
+    "keywords": ["nina", "framework"],
+    "license": "MIT",
+    "autoload": {
+        "files": [
+            "src/Core/functions.php",
+            "src/Helpers/functions.php"
+        ],
+        "psr-4": {
+            "NINACORE\\": "src/",
+            "NINACORE\\Core\\": "src/Core/",
+            "NINACORE\\Facade\\": "src/Facade/",
+            "NINACORE\\Traits\\": "src/Traits/",
+            "NINACORE\\DatabaseCore\\": "src/Core/Database/",
+            "NINACORE\\Helpers\\": "src/Helpers/",
+            "NINACORE\\Controllers\\": "src/Controllers/",
+            "NINACORE\\Models\\": "src/Models/",
+            "NINACORE\\Middlewares\\": "src/Middlewares/",
+            "Pecee\\": "src/Core/Pecee/",
+            "NINAPermission\\": "src/NINAPermission/",
+            "CKSource\\CKFinder\\": "src/Helpers/Ckfinder/_connector/"
+        }
+    },
+    "require": {
+        "php": "^8.2",
+        "symfony/var-dumper": "^7.0",
+        "illuminate/http": "^11.0",
+        "jenssegers/agent": "^2.6",
+        "illuminate/container": "^11.1",
+        "illuminate/filesystem": "^11.3",
+        "intervention/image": "^3.5",
+        "phpmailer/phpmailer": "^6.9",
+        "league/omnipay": "^3.2",
+        "league/commonmark": "^2.4",
+        "league/flysystem": "^3.28",
+        "phpoption/phpoption": "^1.9",
+        "vlucas/phpdotenv": "^5.6",
+        "illuminate/events": "^11.13",
+        "oscarotero/html-parser": "^0.1.8",
+        "ivopetkov/html5-dom-document-php": "^2.7",
+        "symfony/cache": "^7.1",
+        "itsgoingd/clockwork": "^5.3",
+        "phpoffice/phpspreadsheet": "^5.1",
+        "trackingmore/trackingmore-sdk-php": "^0.1.1",
+        "endroid/qr-code": "^6.0",
+        "picqer/php-barcode-generator": "^3.2",
+        "staudenmeir/eloquent-has-many-deep": "^1.7",
+        "pimple/pimple": "^3.6",
+        "monolog/monolog": "^3.9"
+    },
+    "require-dev": {
+        "spatie/ignition": "^1.13",
+        "symfony/console": "^7.3",
+        "nasani/vite": "^1.1.2"
+    },
+    "config": {
+        "allow-plugins": {
+            "php-http/discovery": true
+        }
+    }
+}

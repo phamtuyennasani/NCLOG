@@ -1,0 +1,401 @@
+@media (max-width:1024px) {
+}
+
+@media (max-width:768px) {
+    .footer_flex,
+    .hethong_flex {
+        flex-direction: column;
+        gap: 30px
+    }
+
+    .footer_flex>*,
+    .hethong_flex>* {
+        width: 100% !important
+    }
+
+    .newsnb_wrap {
+        padding: 30px 0
+    }
+
+    .news_info {
+        margin: 0;
+        padding: 10px 5px
+    }
+
+    .news_extra {
+        display: none
+    }
+
+    .prolist_detail {
+        padding: 30px 0
+    }
+
+    .content_flex {
+        flex-direction: column-reverse;
+        gap: 20px
+    }
+
+    .content_flex>* {
+        width: 100% !important
+    }
+
+    .chinhanh_flex {
+        flex-direction: column;
+        gap: 0
+    }
+
+    .chinhanh_left,
+    .chinhanh_right {
+        width: 100%
+    }
+
+    .gridNews {
+        grid-template-columns: 1fr;
+        gap: 25px
+    }
+
+    .flex_pro_detail {
+        grid-template-columns: 1fr;
+        gap: 30px
+    }
+
+    .left_pro_detail,
+    .right_pro_detail {
+        width: 100%
+    }
+
+    .center_pro_detail {
+        width: 100%;
+        margin-top: 30px;
+    }
+
+    .gridProduct {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px
+    }
+
+    .spacer {
+        margin: 40px 0
+    }
+
+    .header_wrap,
+    .menu {
+        display: none !important
+    }
+
+    .menu-res {
+        display: block
+    }
+
+    .logo-mb {
+        display: inline-block;
+        text-align: center
+    }
+
+    .hidden_destop {
+        display: block
+    }
+
+    .menu_baophu {
+        background: #000;
+        opacity: .8;
+        z-index: 998;
+        left: 0;
+        top: 0;
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        display: none
+    }
+
+    .icon_menu_mobi {
+        color: var(--maincolor);
+        font-size: 25px;
+        text-decoration: none;
+        width: 35px;
+        display: block;
+        cursor: pointer;
+        margin: 0;
+        text-align: center
+    }
+
+    a.home_mobi {
+        color: #fff;
+        text-decoration: none;
+        float: right;
+        font-size: 20px
+    }
+
+    .logo-mobi {
+        display: inline-block;
+        background: #fff;
+        max-width: 70px
+    }
+
+    .search-res {
+        position: relative;
+        width: 40px
+    }
+
+    .search-res .icon-search {
+        width: 35px;
+        height: 35px;
+        cursor: pointer;
+        text-align: center;
+        color: var(--maincolor);
+        font-size: 17px;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px
+    }
+
+    .search-res .icon-search.active {
+        background: #fff;
+        border-radius: 100%;
+        color: var(--maincolor);
+        border: solid 1px var(--maincolor)
+    }
+
+    .search-res .search-grid {
+        position: absolute;
+        top: 70px;
+        right: 0;
+        width: 0;
+        height: 40px;
+        overflow: hidden;
+        background: #fff;
+        border: 1px solid var(--maincolor);
+        z-index: 2;
+        opacity: 0;
+        border-radius: 25px;
+        line-height: normal;
+        display: flex;
+        align-items: center;
+        justify-content: space-between
+    }
+
+    .search-res .search-grid p {
+        width: 34px;
+        height: 34px;
+        cursor: pointer;
+        margin: 0;
+        font-size: 14px;
+        background: var(--maincolor);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 100px;
+        color: #fff;
+        margin-left: 2px;
+        padding: 7px
+    }
+
+    .search-res .search-grid input {
+        width: calc(100% - 36px);
+        outline: 0;
+        border: none;
+        color: #666363;
+        font-size: 13px;
+        text-indent: 10px
+    }
+
+    .search-res .search-grid input::-webkit-input-placeholder {
+        color: #ccc
+    }
+
+    .search-res .search-grid input:-moz-placeholder {
+        color: #ccc
+    }
+
+    .search-res .search-grid input::-moz-placeholder {
+        color: #ccc
+    }
+
+    .search-res .search-grid input:-ms-input-placeholder {
+        color: #ccc
+    }
+
+    .menu_mobi {
+        color: var(--maincolor);
+        font-size: 18px;
+        text-decoration: none;
+        padding: 0 10px;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 100%;
+        cursor: pointer;
+        position: sticky;
+        top: 0;
+        z-index: 990;
+        background: #fff;
+        box-shadow: rgba(100, 100, 111, 0.2) 0px 5px 20px;
+    }
+
+    .menu_mobi_add {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        bottom: 0;
+        width: 350px;
+        max-width: 85%;
+        background: #fff;
+        box-shadow: 0 0 10px rgba(0, 0, 0, .05);
+        transition: .5s;
+        z-index: 9999999
+    }
+
+    .menures_inner {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        height: 100%;
+        width: 100%
+    }
+
+    .menures_header {
+        padding: 10px;
+        position: relative;
+        background: #fff;
+        filter: drop-shadow(0 4px 3px rgba(0, 0, 0, .07)) drop-shadow(0 2px 2px rgba(0, 0, 0, .06))
+    }
+
+    .menures_content {
+        padding: 5px;
+        position: relative;
+        overflow-y: scroll;
+        height: 100%;
+        -webkit-overflow-scrolling: touch;
+        -ms-scroll-chaining: none;
+        overscroll-behavior: none
+    }
+
+    .menu_mobi_active {
+        left: 0;
+        transition: .5s
+    }
+
+    .menu_mobi_add ul {
+        list-style: none;
+        padding: 0;
+        margin: 0
+    }
+
+    .menu_mobi_add ul li.li-tim {
+        display: none
+    }
+
+    .menu_mobi_add ul li h2 {
+        font-size: 17px;
+        margin-bottom: 0
+    }
+
+    .menu_mobi_add ul li b {
+        display: inline-block;
+        vertical-align: top;
+        margin-right: 8px
+    }
+
+    .menu_mobi_add ul li b img {
+        display: inline-block;
+        vertical-align: top
+    }
+
+    .menu_mobi_add ul li a {
+        color: #191919;
+        padding: 8px 30px 8px 5px;
+        position: relative;
+        font-size: 16px;
+        transition: .3s !important;
+        font-weight: 500;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        gap: 12px
+    }
+
+    .menu_mobi_add ul li a i {
+        position: absolute;
+        right: 5px;
+        transform: rotate(0);
+        width: 25px;
+        height: 25px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        color: var(--maincolor);
+        border-radius: 50%;
+        top: calc(50% - 25px / 2)
+    }
+
+    .menu_mobi_add ul li a.active2 i {
+        transform: rotate(90deg);
+        color: #fff;
+        box-shadow: 0 0 0 25px var(--maincolor) inset
+    }
+
+    .menu_mobi_add ul ul {
+        display: none;
+        padding-left: 15px;
+        margin: 5px 0 10px 0
+    }
+
+    .menu_mobi_active .menu_lvl2>ul {
+        padding: 0
+    }
+
+    .menu_mobi_add ul li ul li a {
+        padding-left: 20px;
+        color: #6f6f6f
+    }
+
+    .menu_mobi_add ul li ul li ul li a {
+        padding-left: 20px
+    }
+
+    .menu_mobi_add ul li:last-child a {
+        margin-bottom: 0
+    }
+
+    .thongtin-mb ul li {
+        list-style: none;
+        color: #000;
+        font-weight: 500;
+        margin-bottom: 15px
+    }
+
+    .thongtin-mb ul li:last-child {
+        margin-bottom: 0
+    }
+
+    .thongtin-mb ul li i {
+        font-size: 19px;
+        margin-right: 10px;
+        color: var(--maincolor)
+    }
+
+    .close_menu {
+        display: inline-block;
+        cursor: pointer;
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        width: 25px
+    }
+
+    .menures_footer {
+        padding: 10px;
+        margin-top: auto;
+        background: #f7f7f7;
+        border-top: solid 1px #e4e8ed
+    }
+}
+
+@media (max-width:480px) {
+}

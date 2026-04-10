@@ -1,0 +1,41 @@
+div.box-wrapper-scan {
+  .scanner-container {
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+  }
+  .stage {
+    #reader {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-height: 70vh;
+      margin: auto;
+      overflow: hidden;
+      video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        &.mirrored {
+          transform: scaleX(-1);
+          -webkit-transform: scaleX(-1);
+        }
+      }
+      canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 30;
+      }
+    }
+    .frame {
+      position: absolute;
+      border: 3px solid #22c55e;
+      border-radius: 10px;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.6);
+      pointer-events: none;
+    }
+  }
+}

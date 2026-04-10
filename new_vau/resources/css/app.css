@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* ─── Sidebar ─── */
+.sidebar-item {
+    @apply flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200;
+}
+.sidebar-item:hover { @apply bg-blue-50 text-blue-700; }
+.sidebar-item.active { @apply bg-blue-100 text-blue-700; }
+.sidebar-item svg { @apply w-5 h-5 shrink-0; }
+
+/* ─── Cards ─── */
+.card { @apply bg-white rounded-xl border border-gray-200 shadow-sm; }
+.card-header { @apply px-5 py-4 border-b border-gray-100 flex items-center justify-between; }
+.card-body { @apply p-5; }
+
+/* ─── Buttons ─── */
+.btn { @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed; }
+.btn-primary { @apply bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800; }
+.btn-outline { @apply border border-gray-300 text-gray-700 hover:bg-gray-50 active:bg-gray-100; }
+.btn-danger { @apply bg-red-500 text-white hover:bg-red-600 active:bg-red-700; }
+.btn-sm { @apply px-3 py-1.5 text-xs; }
+
+/* ─── Form elements ─── */
+.form-label { @apply block text-sm font-medium text-gray-700 mb-1; }
+.form-input { @apply w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all; }
+.form-select { @apply w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all bg-white; }
+
+/* ─── Table ─── */
+.data-table { @apply w-full text-sm text-gray-700; }
+.data-table thead th { @apply px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider bg-gray-50 border-b border-gray-200; }
+.data-table tbody td { @apply px-4 py-3 border-b border-gray-100; }
+.data-table tbody tr:hover td { @apply bg-blue-50/40; }
+
+/* ─── Badge / Status ─── */
+.badge { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium; }
+.badge-primary { @apply bg-blue-100 text-blue-700; }
+.badge-success { @apply bg-green-100 text-green-700; }
+.badge-warning { @apply bg-amber-100 text-amber-700; }
+.badge-danger  { @apply bg-red-100 text-red-700; }
+.badge-gray    { @apply bg-gray-100 text-gray-600; }
+
+/* ─── Stat Card ─── */
+.stat-card { @apply bg-white rounded-xl border border-gray-200 shadow-sm p-5 flex items-center gap-4; }
+.stat-icon { @apply w-12 h-12 rounded-xl flex items-center justify-center shrink-0; }
+
+/* ─── Dropdown ─── */
+.dropdown-menu { @apply absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-xl shadow-lg py-1 z-50; }
+.dropdown-item { @apply flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors cursor-pointer; }
+
+/* ─── Page header ─── */
+.page-header { @apply mb-6 flex items-center justify-between; }
+.page-title { @apply text-xl font-bold text-gray-900; }
+.page-subtitle { @apply text-sm text-gray-500 mt-0.5; }
+
+/* ─── Nav responsive ─── */
+.nav-mobile-overlay { @apply fixed inset-0 bg-black/40 z-40 lg:hidden; }
+
+/* ═══════════════════════════════════════════════════════════════
+   PrimeVue — unstyled mode, all login styles here
+   ═══════════════════════════════════════════════════════════════ */
+
+/* InputText */
+.p-inputtext {
+    height: 2.75rem !important;
+    padding-left: 2.5rem !important;
+    padding-right: 0.75rem !important;
+    background: rgba(15, 23, 42, 0.5) !important;
+    border: 1px solid rgba(51, 65, 85, 0.6) !important;
+    border-radius: 0.5rem !important;
+    color: white !important;
+    font-size: 0.875rem !important;
+    line-height: 2.75rem !important;
+    outline: none !important;
+    box-shadow: none !important;
+    width: 100% !important;
+    display: block !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+}
+.p-inputtext::placeholder { color: rgba(100, 116, 139, 0.7) !important; }
+.p-inputtext:focus { border-color: #6366f1 !important; box-shadow: 0 0 0 1px #6366f1 !important; }
+.p-inputtext.p-invalid { border-color: #f87171 !important; }
+
+/* Password wrapper */
+.p-password { width: 100% !important; display: block !important; }
+.p-password > div {
+    display: flex !important;
+    width: 100% !important;
+    height: 2.75rem !important;
+    background: rgba(15, 23, 42, 0.5) !important;
+    border: 1px solid rgba(51, 65, 85, 0.6) !important;
+    border-radius: 0.5rem !important;
+    overflow: hidden !important;
+    transition: border-color 0.2s, box-shadow 0.2s !important;
+    align-items: stretch !important;
+}
+.p-password > div:focus-within { border-color: #6366f1 !important; box-shadow: 0 0 0 1px #6366f1 !important; }
+.p-password > div.p-invalid { border-color: #f87171 !important; }
+.p-password > div .p-password-input {
+    flex: 1 !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    color: white !important;
+    font-size: 0.875rem !important;
+    outline: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    display: block !important;
+    line-height: 2.75rem !important;
+}
+.p-password > div .p-password-input::placeholder { color: rgba(100, 116, 139, 0.7) !important; }
+.p-password .p-password-toggle-icon {
+    color: rgba(100, 116, 139, 0.7) !important;
+    flex-shrink: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 0.75rem !important;
+}
+.p-password .p-password-toggle-icon:hover { color: rgba(148, 163, 184, 1) !important; }
+
+/* Checkbox */
+.p-checkbox { width: 1.1rem !important; height: 1.1rem !important; display: inline-flex !important; }
+.p-checkbox .p-checkbox-box {
+    width: 1.1rem !important;
+    height: 1.1rem !important;
+    background: rgba(15, 23, 42, 0.5) !important;
+    border: 1px solid rgba(51, 65, 85, 0.6) !important;
+    border-radius: 0.25rem !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all 0.15s !important;
+}
+.p-checkbox .p-checkbox-box.p-highlight { background: #6366f1 !important; border-color: #6366f1 !important; }
+.p-checkbox .p-checkbox-box .p-checkbox-icon { color: white !important; }
+
+/* Button */
+.p-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.5rem !important;
+    width: 100% !important;
+    background: #6366f1 !important;
+    border: 1px solid #6366f1 !important;
+    color: white !important;
+    border-radius: 0.5rem !important;
+    font-weight: 600 !important;
+    font-size: 0.875rem !important;
+    padding: 0.75rem 1.5rem !important;
+    height: auto !important;
+    cursor: pointer !important;
+    transition: background 0.2s, box-shadow 0.2s !important;
+    text-decoration: none !important;
+}
+.p-button:hover { background: #4f46e5 !important; border-color: #4f46e5 !important; box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35) !important; }
+.p-button:active { background: #4338ca !important; border-color: #4338ca !important; }
+.p-button:disabled { opacity: 0.55 !important; cursor: not-allowed !important; }
+.p-button .p-button-icon { color: white !important; }
+.p-button .p-button-label { color: white !important; font-weight: inherit !important; }
+
+/* Message */
+.p-message { border-radius: 0.5rem !important; padding: 0.75rem 1rem !important; font-size: 0.875rem !important; }

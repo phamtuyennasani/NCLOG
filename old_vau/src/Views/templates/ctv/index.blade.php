@@ -1,0 +1,203 @@
+@extends('layout')
+@section('content')
+    <div class="wrap-main-page" x-data="dataTable()">
+        <div class="header-page-dulieu xxl:p-vw-[10] flex items-center justify-between p-[10px] pt-0">
+            <p class="xxl:!text-vw-[20] mb-0 !text-[20px] !font-bold capitalize !leading-normal">Khách hàng / Quản lý
+                {{ $config['title_main'] }}</p>
+        </div>
+        <div class="main-table xxl:p-vw-[10] xxl:rounded-vw-[10] rounded-[10px] bg-white p-[10px]">
+            <div class="title-dulieu xxl:mb-vw-[20] mb-[20px] flex items-center justify-between">
+                <p class="xxl:text-vw-[18] mb-0 text-[18px] font-semibold capitalize">Danh sách {{ $config['title_main'] }}
+                </p>
+                <div class="box-search flex justify-end">
+                    <div x-data x-init="$store.globalFunc.keyword = `{{ request()->query('keyword') }}`" class="xxl:border-vw-[1] xxl:rounded-vw-[10] xxl:px-vw-[10px] xxl:py-vw-[5px] flex items-center gap-x-[10px] rounded-[10px] border-[1px] border-solid border-gray-500 px-[10px] py-[5px]">
+                        <input type="text" x-model="$store.globalFunc.keyword" @keyup.enter="$store.globalFunc.search()" class="xxl:!text-vw-[14] !text-[14px] text-gray-500 !shadow-none !outline-0 !ring-0" placeholder="Nhập từ khóa tìm kiếm...">
+                        @if (request()->query('keyword'))
+                            <button type="button" class="xxl:text-vw-[14] inline-block text-[14px]" @click="$store.globalFunc.keyword=``;window.location.href=`{{ request()->url() }}`"><i class="far fa-times"></i></button>
+                        @else
+                            <button type="button" class="xxl:text-vw-[14] inline-block text-[14px]" @click="$store.globalFunc.search()"><i class="fal fa-search"></i></button>
+                        @endif
+                    </div>
+                </div>
+            </div>
+            <div class="relative overflow-x-auto">
+                <table class="w-full min-w-max text-left text-sm text-gray-500">
+                    <thead class="bg-gray-50 text-xs uppercase text-gray-700">
+                        <tr class="">
+                            <th class="xxl:w-vw-[50] w-[50px] !p-4">
+                                <div class="flex items-center">
+                                    <label for="check-all-input" class="xxl:gap-x-vw-[3] check-all-input !mb-0 !flex cursor-pointer !items-center gap-x-[3px]">
+                                        <input type="checkbox" name="check-all-input" id="check-all-input" x-model="xCheckAll" class="hidden">
+                                        <i class="xxl:w-vw-[16] xxl:h-vw-[16px] xxl:rounded-vw-[3] xxl:p-vw-[3] xxl:border-vw-[1] flex h-[16px] w-[16px] items-center justify-center rounded-[3px] border-[1px] p-[3px]"
+                                            :class="(xCheckAll) ? 'border-main-1 bg-main-1' : 'border-gray-300 bg-gray-100'">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" class="hidden w-full fill-none" viewBox="0 0 11 8" :class="(xCheckAll) ? '!block' : '!hidden'">
+                                                <path d="M1 3.82998L3.83 6.65998L9.5 1" class="stroke-white stroke-2" stroke-linecap="round" stroke-linejoin="round" />
+                                            </svg>
+                                        </i>
+                                    </label>
+                                </div>
+                            </th>
+                            <th class="xxl:w-vw-[100] w-[100px] !px-4 !py-3">Mã CTV</th>
+                            <th class="flex-1 !px-4 !py-3">Họ tên</th>
+                            <th class="xxl:w-vw-[150] w-[150px] !px-4 !py-3">Số điện thoại</th>
+                            <th class="xxl:w-vw-[200] w-[200px] !px-4 !py-3">Email</th>
+                            <th class="xxl:w-vw-[220] w-[220px] !px-4 !py-3">Sale Phụ trách</th>
+                            <th class="xxl:w-vw-[150] w-[150px] !px-4 !py-3">Hoạt động</th>
+                            <th class="xxl:w-vw-[100] w-[100px] !px-4 !py-3 text-center">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($items as $v)
+                            <tr class="not-last:!border-b !border-gray-200 bg-white">
+                                <td class="w-4 !p-4">
+                                    <div class="flex items-center">
+                                        <label for="check-input-{{ $v->id }}" class="xxl:gap-x-vw-[3] check-all-input !mb-0 !flex cursor-pointer !items-center gap-x-[3px]">
+                                            <input type="checkbox" value="{{ $v->id }}" @change="(xCheck.includes(`{{ $v->id }}`)) ? xCheck.splice(xCheck.indexOf(`{{ $v->id }}`), 1) : xCheck.push(`{{ $v->id }}`)"
+                                                name="check-input-{{ $v->id }}" id="check-input-{{ $v->id }}" class="hidden">
+                                            <i class="xxl:w-vw-[16] xxl:h-vw-[16px] xxl:rounded-vw-[3] xxl:p-vw-[3] xxl:border-vw-[1] flex h-[16px] w-[16px] items-center justify-center rounded-[3px] border-[1px] p-[3px]"
+                                                :class="(xCheck.includes(`{{ $v->id }}`)) ? 'border-main-1 bg-main-1' :
+                                                'border-gray-300 bg-gray-100'">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" class="hidden w-full fill-none" viewBox="0 0 11 8"
+                                                    :class="((xCheck.includes(`{{ $v->id }}`))) ? '!block' : '!hidden'">
+                                                    <path d="M1 3.82998L3.83 6.65998L9.5 1" class="stroke-white stroke-2" stroke-linecap="round" stroke-linejoin="round" />
+                                                </svg>
+                                            </i>
+                                        </label>
+                                    </div>
+                                </td>
+                                <th scope="row" class="!px-4 !py-3 font-medium text-gray-900">
+                                    {{ $v->code }}
+                                </th>
+                                <th scope="row" class="!px-4 !py-3 font-medium">
+                                    <p class="mb-0 max-w-[30rem] text-gray-900">{{ $v->fullname }}</p>
+                                    <p class="!mt-[2px] mb-0 max-w-[30rem] font-normal">{{ $v->options['address'] }}</p>
+                                </th>
+                                <td class="!px-4 !py-3">{{ $v->phone }}</td>
+                                <td class="!px-4 !py-3">{{ $v->email }}</td>
+                                <td class="!px-4 !py-3">
+                                    <p class="mb-0">{{ $v->sale->fullname }}</p>
+                                    <p class="!mt-[2px] mb-0 font-normal">{{ $v->sale->code }}</p>
+                                </td>
+                                <td class="!px-4 !py-3">
+                                    <p class="{{ $v->status == 'hienthi' ? 'text-green-500' : 'text-red-500' }} mb-0">
+                                        {{ $v->status == 'hienthi' ? 'Đang hoạt động' : 'Ngừng hoạt động' }}</p>
+                                </td>
+                                <td class="xxl:gap-x-vw-[3] !px-4 !py-3 text-center" style>
+                                    <a href="{{ url('khachhang', ['type' => $type, 'method' => 'edit'], ['id' => $v->id]) }}" x-tooltip="Cập nhật" class="hover:!text-main-3 mx-[5px] inline-block text-[0px] font-medium !text-gray-500">
+                                        <span class="xxl:w-vw-[24] inline-block w-[24px]">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-pencil">
+                                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                                <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+                                                <path d="M13.5 6.5l4 4" />
+                                            </svg>
+                                        </span>
+                                    </a>
+                                    <button type="button" x-tooltip="Xóa dữ liệu" class="hover:!text-main-3 mx-[5px] inline-block !text-[0px] font-medium !text-gray-500" @click="xCheck.push('{{ $v->id }}');deleteData()">
+                                        <span class="xxl:w-vw-[24] inline-block w-[24px]">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-trash">
+                                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                                <path d="M4 7l16 0" />
+                                                <path d="M10 11l0 6" />
+                                                <path d="M14 11l0 6" />
+                                                <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" />
+                                                <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" />
+                                            </svg>
+                                        </span>
+                                    </button>
+                                </td>
+                            </tr>
+                        @endforeach
+                        @if (!@$items->isEmpty())
+                            @for ($i = 11 - count($items); $i > 0; $i--)
+                                <tr class="!border-b !border-gray-200 bg-white">
+                                    <td class="!px-6 !py-6"></td>
+                                    <td class="!px-6 !py-6"></td>
+                                    <td class="!px-6 !py-6"></td>
+                                    <td class="!px-6 !py-6"></td>
+                                    <td class="!px-6 !py-6"></td>
+                                    <td class="!px-6 !py-6"></td>
+                                    <td class="!px-6 !py-6"></td>
+                                </tr>
+                            @endfor
+                        @endif
+                    </tbody>
+                </table>
+            </div>
+            @if ($items->hasPages())
+                <div class="pagination-blog xxl:mt-vw-[15] mt-[15px] flex justify-end">
+                    {!! $items->links('pagination.tailwind') !!}
+                </div>
+            @endif
+        </div>
+        <div class="header-page-dulieu xxl:p-vw-[10] xxl:mt-vw-[15] xxl:rounded-vw-[10] xxl:gap-x-vw-[10] mt-[15px] flex items-center justify-end gap-x-[10px] rounded-[10px] bg-white p-[10px] shadow-sm">
+            <a class="btn xxl:!rounded-vw-[8] xxl:gap-x-vw-[2] !bg-main-1 hover:!bg-update active:!bg-update !flex items-center justify-center gap-x-[2px] !rounded-[8px] capitalize text-white"
+                href="{{ url($com, ['type' => $type, 'method' => 'add']) }}">
+                <span class="xxl:w-vw-[24] inline-block w-[24px]">
+                    <svg class="w-full" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-plus">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                        <path d="M12 5l0 14" />
+                        <path d="M5 12l14 0" />
+                    </svg>
+                </span>
+                thêm dữ liệu
+            </a>
+            <button @click="deleteData()" class="btn xxl:!rounded-vw-[8] xxl:gap-x-vw-[5] !bg-alert/90 hover:!bg-alert active:!bg-alert !flex items-center justify-center gap-x-[5px] !rounded-[8px] capitalize text-white" type="button">
+                <span class="xxl:w-vw-[24] inline-block w-[24px]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="icon icon-tabler icons-tabler-outline icon-tabler-trash-off">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                        <path d="M3 3l18 18" />
+                        <path d="M4 7h3m4 0h9" />
+                        <path d="M10 11l0 6" />
+                        <path d="M14 14l0 3" />
+                        <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l.077 -.923" />
+                        <path d="M18.384 14.373l.616 -7.373" />
+                        <path d="M9 5v-1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" />
+                    </svg>
+                </span>
+                Xóa dữ liệu
+            </button>
+        </div>
+    </div>
+    @push('scripts')
+        <script>
+            function dataTable() {
+                return {
+                    xCheck: [],
+                    xCheckAll: false,
+                    init() {
+                        this.$watch('xCheckAll', value => {
+                            if (value === false) this.xCheck = [];
+                            else {
+                                document.querySelectorAll('tbody input[type="checkbox"]').forEach(el => {
+                                    if (!this.xCheck.includes(el.value)) this.xCheck.push(el.value);
+                                });
+                            }
+                        });
+                    },
+                    deleteData() {
+                        if (this.xCheck.length > 0) {
+                            if (confirm('Bạn có chắc chắn muốn xóa những dữ liệu đã chọn?')) {
+                                let form = document.createElement("form");
+                                form.method = "GET";
+                                form.action = "{{ url('khachhang', ['method' => 'delete']) }}";
+                                let inputData = document.createElement("input");
+                                inputData.type = "hidden";
+                                inputData.name = "ids";
+                                inputData.value = this.xCheck.join(',');
+                                form.appendChild(inputData);
+                                document.body.appendChild(form);
+                                form.submit();
+                            }
+                        } else {
+                            alert('Vui lòng chọn dữ liệu cần xóa!');
+                        }
+                    }
+                }
+            }
+        </script>
+    @endpush
+@endsection

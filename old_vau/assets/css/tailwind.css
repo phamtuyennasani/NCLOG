@@ -1,0 +1,183 @@
+@import "tailwindcss" source("../../src/Views");
+@source "../../src/Controllers";
+@config "../../tailwind.config.js";
+@source "../../assets/css/tailwind.css";
+@source "../datatables/dataTables.tailwindcss.js";
+@source "../js/functions.js";
+@source not "../../src/Views/admin";
+
+@theme {
+    --font-main: 'Inter', sans-serif;
+    --color-main: #0D3DB4;
+    --color-hover: #FFAF01;
+    --color-body:#F7F8FA;
+    --color-alert:#A60000;
+    --color-update:#008C25;
+    --color-background:#F7F8FA;
+    --color-main-1:#00B389;
+    --color-main-2:#A2F0DD;
+    --color-main-3:#00B389;
+    --color-main-4:#FF6969;
+    --color-warn:#FCAC00;
+    --color-teal:#ADEED9;
+    --breakpoint-xxl:1921px;
+}
+@layer components{
+     select:not([size]) {
+        print-color-adjust:exact;
+        background-image: url("data:image/svg+xml,%3csvg aria-hidden='true' xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 10 6'%3e %3cpath stroke='%236B7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m1 1 4 4 4-4'/%3e %3c/svg%3e");
+        background-position: right .75rem center;
+        background-repeat: no-repeat;
+        background-size: .75em .75em;
+        padding-right: 2.5rem
+    }
+    div.eml-select2 select.select-select2.select2-hidden-accessible{
+        @apply absolute !inset-0 !h-full !w-full;
+    }
+}
+@layer base{
+    html{
+        font-size: 16px !important;
+    }
+    ::file-selector-button {
+        box-sizing: border-box;
+        border: 0 solid;
+        margin: 0;
+        padding: 0
+    }
+    ::file-selector-button {
+        font: inherit;
+        font-feature-settings: inherit;
+        font-variation-settings: inherit;
+        letter-spacing: inherit;
+        color: inherit;
+        opacity: 1;
+        background-color: #0000;
+        border-radius: 0
+    }
+
+    :where(select:is([multiple],[size])) optgroup {
+        font-weight:bolder
+    }
+
+    :where(select:is([multiple],[size])) optgroup option {
+        padding-inline-start:20px
+    }
+
+    ::file-selector-button {
+        margin-inline-end:4px}
+
+    ::placeholder {
+        opacity: 1;
+        color: color-mix(in oklab,currentColor 50%,transparent)
+    }
+    ::file-selector-button {
+        appearance: button
+    }
+    [x-cloak] { display: none !important; }
+    
+    body {
+        @apply !font-main;
+    }
+    div.block-menu > ul > li:hover,div.block-menu ul li.active,div.block-menu ul li.active_default{
+        @apply bg-main-2;
+    }
+    div.block-menu ul li.active a i,div.block-menu ul li.active_default a i{
+        @apply rotate-90;
+    }
+    div.block-menu ul li.active ul,div.block-menu ul li.active_default ul{
+        @apply !block;
+    }
+    div.block-menu > ul > li:hover > a, div.block-menu ul li ul li.active a,iv.block-menu ul li ul li.active_default a{
+        @apply !text-black;
+    }
+    div.block-menu ul li img{
+        opacity: 0.5;
+    }
+    div.block-menu > ul > li:hover img,div.block-menu ul li.active img,div.block-menu ul li.active_default img{
+        opacity: 0.7;
+    }
+    div.block-menu > ul > li:hover a img,div.block-menu ul li.active a img,div.block-menu ul li.active_default a img{
+    }
+    div.block-menu ul li.active > a,div.block-menu ul li.active_default > a{
+        @apply !text-black;
+    }
+    div.scrollbar-track {
+        @apply !bg-transparent;
+    }
+    div.scrollbar-thumb{
+        @apply !bg-main-3/50;
+    }
+    div.wrap-main-page{
+        @apply w-full;
+    }
+    div.main-content-page{
+        @apply flex min-h-svh;
+    }
+    div.eml-select2  span.select2-container--bootstrap4 .select2-selection{
+        @apply block w-full !rounded-lg !border !border-gray-300 !bg-gray-50 !p-2.5 !text-sm !text-gray-900 focus:!border-blue-500 focus:!ring-blue-500;
+    }
+    div.eml-select2 span.select2-container--bootstrap4 .select2-selection--single{
+        @apply !h-auto;
+    }
+    div.eml-select2  span.select2-container--bootstrap4 .select2-selection--single .select2-selection__rendered{
+        @apply !leading-[inherit] !pl-0;
+    }
+    div.eml-select2  span.select2-container--bootstrap4.select2-container--focus .select2-selection{
+        @apply !border-blue-500 !ring-blue-500 !shadow-none;
+    }
+    div.eml-select2 span.select2-container--bootstrap4 .select2-selection--single .select2-selection__placeholder{
+         @apply !leading-[inherit];
+    }
+    span.select2-container--bootstrap4 .select2-dropdown.select2-dropdown--above,.select2-container--bootstrap4 .select2-dropdown.select2-dropdown--below{
+        @apply !border-gray-300 !rounded-lg !border;
+    }
+    span.select2-container--bootstrap4 .select2-dropdown.select2-dropdown--above{
+        @apply !mb-1;
+    }
+    span.select2-container--bootstrap4 .select2-dropdown.select2-dropdown--below{
+        @apply !mt-1;
+    }
+    span.select2-container--bootstrap4 .select2-dropdown{
+        @apply !bg-gray-50;
+    }
+    span.select2-container--bootstrap4 .select2-search--dropdown .select2-search__field{
+        @apply !bg-white;
+    }
+    div.eml-select2-mul span.select2-container--bootstrap4 .select2-selection--multiple{
+        @apply !h-auto !min-h-auto;
+    }
+    div.eml-select2-mul span.select2-container--bootstrap4 .select2-selection--multiple{
+        @apply block w-full !rounded-lg !border !border-gray-300 !bg-gray-50 !p-2.5 !text-sm !text-gray-900 focus:!border-blue-500 focus:!ring-blue-500;
+    }
+    div.eml-select2-mul span.select2-container--bootstrap4.select2-container--focus .select2-selection{
+        @apply !border-blue-500 !ring-blue-500 !shadow-none;
+    }
+    div.eml-select2-mul span.select2-container--bootstrap4 .select2-selection--multiple .select2-selection__choice{
+        @apply !bg-white;
+    }
+    .select2-results__option.select2-results__option--selectable.select2-results__option--selected{
+        @apply !bg-gray-400;
+    }
+    input[type=file]::file-selector-button {
+        @apply py-2.5 px-7;
+        color:#fff;
+        background: var(--color-gray-600);
+        cursor: pointer;
+        border: 0;
+        margin-inline:-1rem 1rem;
+        font-size: .875rem;
+        font-weight: 500
+    }
+    input[type=file]::file-selector-button:hover {
+        background:var(--color-gray-700)
+    }
+
+    [dir=rtl] input[type=file]::file-selector-button {
+        padding-left:1rem;
+        padding-right: 2rem
+    }
+    input[type="text"]:read-only {
+        @apply cursor-not-allowed;
+    }
+}

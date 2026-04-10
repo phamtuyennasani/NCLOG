@@ -1,0 +1,12 @@
+<?php
+
+namespace NINACORE\Core\Routing;
+use NINACORE\Core\Routing\ClassLoaderCustom;
+use Pecee\SimpleRouter\Router;
+class RouterCustom extends Router
+{
+    public function reset(): void {
+        parent::reset();
+        $this->classLoader = new ClassLoaderCustom();
+    }
+}

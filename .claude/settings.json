@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(php --version)",
+      "Bash(composer --version)",
+      "Bash(npm --version)",
+      "Bash(composer create-project:*)",
+      "Bash(composer require:*)",
+      "Bash(php artisan:*)",
+      "Bash(npm run:*)",
+      "Bash(npm list:*)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:8000/)",
+      "Bash(curl -s http://127.0.0.1:8000/)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:8000/login)",
+      "Bash(curl -s http://127.0.0.1:8000/login)",
+      "Bash(powershell -Command \"Get-ChildItem 'database\\\\migrations\\\\2024_*' | Remove-Item -Force; Write-Host Done\")",
+      "Bash(ls *.php)",
+      "Bash(npm install:*)",
+      "Bash(grep \".p-password-input{\" public/build/assets/app-*.css)",
+      "Bash(grep -o \"[^}]*\\\\.p-password-input[^}]*}\" public/build/assets/app-*.css)",
+      "Bash(grep -o \".p-inputtext{[^}]*}\" public/build/assets/app-*.css)",
+      "Bash(grep -o \".p-password>div{[^}]*}\" public/build/assets/app-*.css)",
+      "Bash(grep -o \".p-button{[^}]*}\" public/build/assets/app-*.css)",
+      "Bash(grep -o \".p-password{[^}]*}\" public/build/assets/app-*.css)"
+    ]
+  }
+}
